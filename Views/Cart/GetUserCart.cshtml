@@ -1,0 +1,61 @@
+﻿@model ShoppingCart
+@{
+        ViewData["Title"] = "GetUserCart";
+}
+<div>
+    @if(Model !=null && Model.CartDetails != null && Model.CartDetails.Count > 0)
+    {
+        <h3>My Cart</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th>Book</th>
+                <th>Image</th>
+                <th>Genre</th>
+                <th>Unit Price</th>
+                <th>Total Price</th>
+                <th>Action</th>
+            </tr>
+            @foreach (var item in Model.CartDetails)
+            {
+                <tr>
+                    <td>
+                        @item.Book.BookName
+                    </td>
+                    <td>
+                        <img style="height:100px; width:100px" src="@item.Book.Image"
+                             class="card-img-top rounded-top-4"
+                             alt="Book Image">
+                    </td>
+                    <td>@item.Book.Genre.GenreName</td>
+                    <td>@item.Book.Price x @item.Quantity</td>
+                    <td>@(item.Book.Price* item.Quantity)</td>
+                    <td>
+                        <a class="btn btn-info" href="/Cart/AddItem?bookId=@item.BookId&&redirect=1">+</a>
+                        <a class="btn btn-info" href="/Cart/RemoveItem?bookId=@item.BookId">-</a>
+                    </td>
+
+                </tr>
+
+            }
+        </table>
+
+        <div class="my-2">
+            <div>
+                <h5>
+                    Total(INR): @(Model.CartDetails.Select(x => x.Book.Price * x.Quantity).Sum())
+                </h5>
+            </div>
+            <div class="my-2">
+                <a href="/Cart/Checkout" class="btn btn-success">Checkout</a>
+            </div>
+
+        </div>
+    }
+
+    else
+    {
+                <h3>Your cart is empty.</h3>
+    }
+}
+</div>
+
